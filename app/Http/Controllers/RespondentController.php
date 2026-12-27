@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\FormSession;
 use App\Models\Response as FormResponse;
+use App\Models\ShareToken;
 use App\Models\SynthesisRecord;
 use App\Models\Template;
 use App\Models\User;
 use App\Support\Analytics;
 use App\Support\Ids;
 use App\Support\Logic;
+use App\Support\QuestionnaireDesign;
 use App\Support\Synthesis;
 use App\Support\Webhooks;
 use Illuminate\Auth\Events\Registered;
@@ -47,7 +49,7 @@ class RespondentController extends Controller
                 'title' => $template->title,
                 'description' => $template->description,
                 'slug' => $template->slug,
-                'schema' => \App\Support\QuestionnaireDesign::normalizeSchema($template->liveSchema() ?? []),
+                'schema' => QuestionnaireDesign::normalizeSchema($template->liveSchema() ?? []),
             ],
             'response' => $existing,
             'sessionId' => $session->id,
@@ -323,7 +325,7 @@ class RespondentController extends Controller
             return null;
         }
 
-        $share = \App\Models\ShareToken::query()
+        $share = ShareToken::query()
             ->where('token', $token)
             ->whereNull('revoked_at')
             ->where(function ($q) {
@@ -356,7 +358,7 @@ class RespondentController extends Controller
                 'is_preview' => $preview,
                 'viewed_at' => now(),
             ]);
-            cookie()->queue('templanta_visitor', $visitor, 60 * 24 * 365);
+            cookie()->queue('questy_visitor', $visitor, 60 * 24 * 365);
             $request->session()->put($key, $session->id);
         }
 
@@ -478,7 +480,7 @@ class RespondentController extends Controller
 
     private function cookieName(Template $template): string
     {
-        return 'templanta_'.$template->id;
+        return 'questy_'.$template->id;
     }
 
     /**
@@ -495,6 +497,7 @@ class RespondentController extends Controller
             $empty = $value === null || $value === '' || $value === [];
             if (! empty($question['required']) && $empty) {
                 $errors[$id] = 'Cette question est obligatoire.';
+
                 continue;
             }
             if ($empty) {

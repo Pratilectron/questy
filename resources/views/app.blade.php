@@ -6,7 +6,7 @@
     $runtimeDesign = $isRuntime
         ? \App\Support\QuestionnaireDesign::resolveSchema($page['props']['template']['schema'] ?? null)
         : null;
-    $themeCookie = request()->cookie('templanta_theme');
+    $themeCookie = request()->cookie('questy_theme');
     $themeUser = auth()->user()?->theme;
     $themeInitial = $runtimeDesign
         ? $runtimeDesign['theme']
@@ -19,7 +19,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="{{ $themeColor }}" id="theme-color-meta">
 
-        <title inertia>Templanta</title>
+        <title inertia>Questy</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|nunito:500,600,700,800|sora:400,500,600,700|space-grotesk:500,600,700" rel="stylesheet" />
@@ -30,7 +30,7 @@
                 // Sur un questionnaire, le thème du questionnaire prime (déjà posé par le serveur).
                 try {
                     if (document.documentElement.hasAttribute('data-runtime-theme')) { return; }
-                    var stored = window.localStorage.getItem('templanta_theme');
+                    var stored = window.localStorage.getItem('questy_theme');
                     var known = ['ardoise', 'cassette', 'cocon', 'mirage', 'brume', 'aurore', 'papier'];
                     if (stored && known.indexOf(stored) !== -1) {
                         document.documentElement.setAttribute('data-theme', stored);

@@ -80,7 +80,7 @@ const page = usePage();
 
         <footer class="border-t border-[var(--line)]">
             <div class="q-shell flex flex-wrap items-center justify-between gap-2 py-4 text-[13px] leading-[18px] text-[var(--muted)]">
-                <span>Templanta</span>
+                <span>Questy</span>
                 <Link :href="route('privacy')" class="q-link inline-flex items-center gap-1.5">
                     <AppIcon name="shield" :size="16" />
                     Confidentialité

@@ -68,7 +68,7 @@ function meta(id) {
     <AppDrawer
         :open="open"
         title="Apparence"
-        description="Choisissez l’ambiance de votre espace Templanta (tableau de bord, éditeur, profil). Le changement s’applique immédiatement ; chaque questionnaire conserve son propre design."
+        description="Choisissez l’ambiance de votre espace Questy (tableau de bord, éditeur, profil). Le changement s’applique immédiatement ; chaque questionnaire conserve son propre design."
         @close="emit('close')"
     >
         <ul class="space-y-3" role="list">

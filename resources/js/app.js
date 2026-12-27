@@ -6,7 +6,7 @@ import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import { initThemeSync } from './theme';
 
-const appName = 'Templanta';
+const appName = 'Questy';
 
 initThemeSync();
 

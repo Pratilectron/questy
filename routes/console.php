@@ -11,7 +11,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('templanta:purge-expired', function () {
+Artisan::command('questy:purge-expired', function () {
     $deleted = 0;
     foreach (Template::query()->where('owner_id', '!=', 'system')->get() as $template) {
         $months = $template->retention_months ?: 12;
@@ -34,10 +34,10 @@ Artisan::command('templanta:purge-expired', function () {
     $this->info("Réponses purgées : {$deleted}");
 })->purpose('Purge les réponses au-delà de la durée de conservation');
 
-Artisan::command('templanta:webhooks-retry', function () {
+Artisan::command('questy:webhooks-retry', function () {
     $count = Webhooks::retryDue();
     $this->info("Webhooks retentés : {$count}");
 })->purpose('Retente les webhooks non livrés');
 
-Schedule::command('templanta:purge-expired')->daily();
-Schedule::command('templanta:webhooks-retry')->everyFiveMinutes();
+Schedule::command('questy:purge-expired')->daily();
+Schedule::command('questy:webhooks-retry')->everyFiveMinutes();

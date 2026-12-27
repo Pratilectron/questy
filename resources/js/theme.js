@@ -1,7 +1,7 @@
 import { router } from '@inertiajs/vue3';
 
-export const THEME_STORAGE_KEY = 'templanta_theme';
-export const THEME_COOKIE = 'templanta_theme';
+export const THEME_STORAGE_KEY = 'questy_theme';
+export const THEME_COOKIE = 'questy_theme';
 export const DEFAULT_THEME = 'ardoise';
 
 export const THEMES = [
@@ -108,7 +108,7 @@ export function applyTheme(id, { persist = true } = {}) {
         }
         writeCookie(theme);
     }
-    window.dispatchEvent(new CustomEvent('templanta:theme', { detail: theme }));
+    window.dispatchEvent(new CustomEvent('questy:theme', { detail: theme }));
     return theme;
 }
 

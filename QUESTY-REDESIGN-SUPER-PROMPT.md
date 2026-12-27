@@ -12,7 +12,7 @@
 > in the Questy spec still apply. Visual rules in this file override older
 > dark-cyan styling notes.
 >
-> **Name.** User-facing brand stays **Templanta** until a dedicated rename pass.
+> **Name.** User-facing brand stays **Questy** until a dedicated rename pass.
 > Internal docs may say Questy. Do not ship a mixed brand in the UI.
 >
 > **This job is design only.** Keep every existing route, prop, action, validation
@@ -23,7 +23,7 @@
 
 ## 0. Agent instructions
 
-You are redesigning Templanta, a French questionnaire product used instead of
+You are redesigning Questy, a French questionnaire product used instead of
 Google Forms when a publisher needs templates, logic, synthesis, and stats.
 
 Do the work in this order:
@@ -56,7 +56,7 @@ Hard constraints:
   and keep a metric-compatible fallback.
 - Runtime: Laragon PHP 8.5
   (`D:\laragon\bin\php\php-8.5.9-Win32-vs17-x64\php.exe`), MySQL 8.4 database
-  `templanta`, app URL `http://127.0.0.1:8000/`. Do not use a stray XAMPP `php`
+  `questy`, app URL `http://127.0.0.1:8000/`. Do not use a stray XAMPP `php`
   on PATH.
 
 Out of scope: new product features, Phase J items, AI synthesis, native apps,
@@ -151,7 +151,7 @@ The redesign is done only when all of the following are true:
 
 ### 4.1 Product and job
 
-Templanta is a calm publishing tool. Publishers draft, publish, and read
+Questy is a calm publishing tool. Publishers draft, publish, and read
 results. Respondents answer one question at a time. The interface should feel
 like a current-decade writing and research product: quiet, precise, and easy to
 scan. It should not feel like a 2019 admin template, a neon dashboard, or a

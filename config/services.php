@@ -41,7 +41,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Chemin vers un bundle d'autorités de certification (format PEM) utilisé
-    | pour vérifier les certificats TLS des webhooks. Par défaut, Templanta
+    | pour vérifier les certificats TLS des webhooks. Par défaut, Questy
     | embarque storage/certs/cacert.pem afin de fonctionner même quand PHP
     | n'a pas de curl.cainfo configuré (Windows, Laragon, etc.).
     |

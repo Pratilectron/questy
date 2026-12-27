@@ -7,6 +7,7 @@ use App\Models\FormSession;
 use App\Models\Response as FormResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 final class Analytics
 {
@@ -38,7 +39,7 @@ final class Analytics
 
     public static function visitorKey(Request $request): string
     {
-        $existing = $request->cookie('templanta_visitor');
+        $existing = $request->cookie('questy_visitor');
         if (is_string($existing) && preg_match('/^[a-f0-9]{32}$/', $existing)) {
             return $existing;
         }
@@ -175,7 +176,7 @@ final class Analytics
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, FormResponse>  $submitted
+     * @param  Collection<int, FormResponse>  $submitted
      * @return list<array<string, mixed>>
      */
     private static function answerSummaries(array $schema, $submitted): array
@@ -203,6 +204,7 @@ final class Analytics
                     'average' => $numbers === [] ? null : round(array_sum($numbers) / count($numbers), 2),
                     'count' => count($numbers),
                 ];
+
                 continue;
             }
             $counts = [];

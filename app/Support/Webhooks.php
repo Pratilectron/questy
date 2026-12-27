@@ -57,7 +57,7 @@ final class Webhooks
             // Discord n'accepte que ses propres champs (content, embeds…) et
             // refuse un corps sans contenu : « Cannot send an empty message ».
             $payload = [
-                'username' => 'Templanta',
+                'username' => 'Questy',
                 'allowed_mentions' => ['parse' => []],
                 'content' => self::discordContent($event),
             ];
@@ -84,8 +84,7 @@ final class Webhooks
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'X-Questy-Signature' => 'sha256='.$signature,
-                    'X-Templanta-Signature' => 'sha256='.$signature,
-                    'X-Templanta-Event' => $event->event,
+                    'X-Questy-Event' => $event->event,
                 ])
                 ->withBody($body, 'application/json')
                 ->post($endpoint->url);
@@ -146,7 +145,7 @@ final class Webhooks
 
     /**
      * Une URL de webhook Discord (discord.com/api/webhooks/…) attend un message
-     * au format Discord, différent du format générique de Templanta.
+     * au format Discord, différent du format générique de Questy.
      */
     public static function isDiscordWebhook(string $url): bool
     {
@@ -196,7 +195,7 @@ final class Webhooks
                 }
             }
         } else {
-            $lines[] = '**Événement Templanta** : '.$event->event;
+            $lines[] = '**Événement Questy** : '.$event->event;
         }
 
         return self::shorten(implode("\n", $lines), 1900);

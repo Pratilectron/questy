@@ -1,7 +1,7 @@
-# Prompt détaillé — Évolutions Templanta (répondants, listes en tiroirs, 7 thèmes, webhooks TLS)
+# Prompt détaillé — Évolutions Questy (répondants, listes en tiroirs, 7 thèmes, webhooks TLS)
 
 > À utiliser tel quel comme cahier des charges (ou comme prompt pour un agent de développement).
-> Contexte : application Laravel + Inertia + Vue 3 + Tailwind 3.2.1 nommée **Templanta**, interface en français,
+> Contexte : application Laravel + Inertia + Vue 3 + Tailwind 3.2.1 nommée **Questy**, interface en français,
 > sans nouvelle bibliothèque ni gestionnaire d’état externe. Les jetons de design existants (variables CSS
 > `--canvas`, `--surface`, `--surface-2`, `--ink`, `--muted`, `--line`, `--line-strong`, `--accent`,
 > `--accent-text`, `--accent-hover`, `--accent-active`, `--accent-ink`, `--danger`, `--ok`, `--focus`, `--shadow`),
@@ -59,7 +59,7 @@ répondre sans compte.
     (`Auth::login`), lie le brouillon courant, renvoie `{ user }`.
   - `POST /q/{slug}/account/logout` : déconnecte et renvoie `{ ok: true }`.
   - Session expirée/CSRF : message d’erreur clair, formulaire réutilisable.
-- Liaison : si un brouillon anonyme existe (cookie `templanta_{templateId}` ou `token`) et que le répondant se
+- Liaison : si un brouillon anonyme existe (cookie `questy_{templateId}` ou `token`) et que le répondant se
   connecte/crée un compte, ce brouillon est rattaché au compte. Si la réponse est déjà soumise (écran de fin),
   proposer « Créer un compte pour conserver cette réponse » : le compte est créé/connecté et la réponse liée
   (preuve = jeton de réponse secret).
@@ -138,8 +138,8 @@ nom **Ardoise**.
 - `prefers-reduced-motion: reduce` neutralise toutes les animations/transitions, y compris les fonds animés.
 - Polices chargées via `fonts.bunny.net` uniquement pour les thèmes qui en ont besoin (Fraunces, Nunito,
   Space Grotesk + Sora existant) ; pas de dépendance npm supplémentaire.
-- **Application immédiate** : script inline dans `<head>` (avant le rendu) qui lit `localStorage.templanta_theme`
-  puis le cookie `templanta_theme` puis le thème du compte (`users.theme`) et pose `data-theme` sur `<html>`
+- **Application immédiate** : script inline dans `<head>` (avant le rendu) qui lit `localStorage.questy_theme`
+  puis le cookie `questy_theme` puis le thème du compte (`users.theme`) et pose `data-theme` sur `<html>`
   (anti-flash). Le cookie est mis à jour à chaque changement pour que le serveur puisse aussi poser l’attribut
   au rendu initial.
 - **Sélecteur de thème** : tiroir « Apparence » accessible depuis la barre d’en-tête de l’application (bouton

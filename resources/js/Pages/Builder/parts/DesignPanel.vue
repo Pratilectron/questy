@@ -438,7 +438,7 @@ const previewAccentChip = computed(() => accentTokens(design.value.accent, theme
                     </p>
                 </div>
                 <p class="mt-2 text-[12px] leading-4 text-[var(--muted)]">
-                    Les polices disponibles sont chargées avec Templanta : aucun réglage n’est nécessaire chez le répondant.
+                    Les polices disponibles sont chargées avec Questy : aucun réglage n’est nécessaire chez le répondant.
                 </p>
             </section>
 

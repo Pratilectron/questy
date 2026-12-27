@@ -22,7 +22,7 @@ import { Head, Link } from '@inertiajs/vue3';
 
                 <div class="mt-6 space-y-4 text-[16px] leading-7 text-[var(--ink)]">
                     <p>
-                        Templanta conserve les réponses pendant la durée indiquée sur chaque questionnaire,
+                        Questy conserve les réponses pendant la durée indiquée sur chaque questionnaire,
                         12 mois par défaut. Les éditeurs peuvent exporter ou supprimer les réponses.
                         Les répondants peuvent demander l’export ou la suppression auprès de l’éditeur.
                     </p>

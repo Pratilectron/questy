@@ -56,11 +56,11 @@ function onThemeChange(event) {
 
 onMounted(() => {
     activeTheme.value = currentTheme();
-    window.addEventListener('templanta:theme', onThemeChange);
+    window.addEventListener('questy:theme', onThemeChange);
 });
 
 onBeforeUnmount(() => {
-    window.removeEventListener('templanta:theme', onThemeChange);
+    window.removeEventListener('questy:theme', onThemeChange);
 });
 
 function tabFromHash() {

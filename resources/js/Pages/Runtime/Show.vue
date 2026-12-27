@@ -466,7 +466,7 @@ onMounted(() => {
     applyTheme(resolved.value.theme, { persist: false });
 
     if (props.response?.token) {
-        localStorage.setItem(`templanta_${props.template.slug}`, props.response.token);
+        localStorage.setItem(`questy_${props.template.slug}`, props.response.token);
     }
     if (props.response?.status === 'brouillon') {
         started.value = true;

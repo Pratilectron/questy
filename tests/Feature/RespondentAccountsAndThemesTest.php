@@ -293,8 +293,8 @@ class RespondentAccountsAndThemesTest extends TestCase
             $data = $request->data();
 
             return $request->url() === 'https://discord.com/api/webhooks/123456789/secret-token'
-                && $request->hasHeader('X-Templanta-Signature')
-                && $request->hasHeader('X-Templanta-Event')
+                && $request->hasHeader('X-Questy-Signature')
+                && $request->hasHeader('X-Questy-Event')
                 && is_string($data['content'] ?? null)
                 && str_contains($data['content'], 'Nouvelle réponse')
                 && ! array_key_exists('data', $data)
@@ -349,10 +349,10 @@ class RespondentAccountsAndThemesTest extends TestCase
 
             return $request->url() === 'https://exemple.test/hook'
                 && $data['event'] === 'response.submitted'
-                && $request->header('X-Templanta-Event')[0] === 'response.submitted'
+                && $request->header('X-Questy-Event')[0] === 'response.submitted'
                 && ($data['data']['responseId'] ?? null) === $response->id
                 && ! array_key_exists('content', $data)
-                && $request->header('X-Templanta-Signature')[0] === $signature;
+                && $request->header('X-Questy-Signature')[0] === $signature;
         });
     }
 
